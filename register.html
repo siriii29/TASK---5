@@ -1,0 +1,28 @@
+<!-- register.html -->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Register</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="form-container">
+    <h2>Register</h2>
+    <input type="text" id="regUsername" placeholder="Create a username" />
+    <input type="password" id="regPassword" placeholder="Create a password" />
+    <button onclick="register()">Register</button>
+    <p>Already have an account? <a href="login.html">Login here</a></p>
+  </div>
+  <script>
+    function register() {
+      const user = document.getElementById("regUsername").value;
+      const pass = document.getElementById("regPassword").value;
+      if (!user || !pass) return alert("Fill all fields.");
+      localStorage.setItem("adminUser", user);
+      localStorage.setItem("adminPass", pass);
+      alert("✅ Registered! Now login.");
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>

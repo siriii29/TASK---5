@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Dashboard - Siri's Blog</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="main-header"]
+    <h1>🔐 Admin Dashboard</h1>
+    <nav>
+      <a href="index.html">← Back to Blog</a>
+      <a href="#" onclick="logout()">Logout</a>
+    </nav>
+  </header>
+
+  <main class="admin-container">
+    <section class="form-section">
+      <h2 id="formTitle">Add New Blog Post</h2>
+      <input type="text" id="titleInput" placeholder="Post Title" />
+      <textarea id="contentInput" placeholder="Post Content" rows="4"></textarea>
+      <input type="text" id="categoryInput" placeholder="Category" />
+      <input type="text" id="imageInput" placeholder="Image URL (optional)" />
+      <button onclick="savePost()">💾 Save Post</button>
+      <button onclick="logout()">Logout</button>
+<script>
+  function logout() {
+    localStorage.removeItem("adminLoggedIn");
+    window.location.href = "login.html";
+  }
+</script>
+
+    </section>
+
+    <section class="posts-section">
+      <h2>📝 All Blog Posts</h2>
+      <ul id="adminPostList"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Admin Panel - Siri's Blog CMS</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

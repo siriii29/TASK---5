@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>📝 Siri's Blog</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="main-header">
+    <h1 class="site-title">📝 Siri's Blog</h1>
+    <nav class="main-nav">
+      <input type="text" id="searchInput" placeholder="Search blog...">
+      <select id="categoryFilter">
+        <option value="all">All Categories</option>
+      </select>
+      <a href="login.html" class="login-btn">🔐 Login</a>
+      <a id="addPostBtn" href="admin.html" class="add-post-btn" style="display:none;">➕ Add Blog</a>
+    </nav>
+  </header>
+
+  <!-- Blog Cards -->
+  <main class="blog-container" id="blogList">
+    <!-- Blog cards will be injected here -->
+  </main>
+
+  <footer>
+    <p>© 2025 Siri's Blog CMS. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Show Add Post button if admin is logged in
+    if (localStorage.getItem("adminLoggedIn")) {
+      document.getElementById("addPostBtn").style.display = "inline-block";
+    }
+  </script>
+</body>
+</html>
